@@ -29,6 +29,21 @@ module ArithmeticTests {
   }
 
   @Test
+  method TestLogPowerBoundaries() {
+    for i := 0 to 3 {
+      var base: nat := [2, 3, 10][i];
+      for exponent := 1 to 6 {
+        LemmaPowPositive(base, exponent);
+        var power := Pow(base, exponent);
+        expect Log(base, power - 1) == exponent - 1;
+        expect Log(base, power) == exponent;
+        expect Log(base, power + 1) == exponent;
+      }
+      expect Log(base, 0) == 0;
+    }
+  }
+
+  @Test
   method TestDiv() {
     expect DivRecursive(5, 3) == 1;
     expect DivRecursive(-3, 5) == -1;

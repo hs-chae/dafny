@@ -1,0 +1,1 @@
+The standard library's `Pow_Log` lemma bounds every positive value between two consecutive powers of any base greater than one.

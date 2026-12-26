@@ -86,9 +86,34 @@ module Std.Arithmetic.Logarithm {
     }
   }
 
-  // TODO
-  // lemma {:induction false} Pow_Log(base: nat, pow: nat)
-  //   requires base > 1
-  //   requires pow > 0
-  //   ensures Pow(base, Log(base, pow)) <= pow < Pow(base, Log(base, pow) + 1)
+  lemma {:induction false} Pow_Log(base: nat, pow: nat)
+    requires base > 1
+    requires pow > 0
+    ensures Pow(base, Log(base, pow)) <= pow < Pow(base, Log(base, pow) + 1)
+    decreases pow
+  {
+    var n := Log(base, pow);
+    if pow < base {
+      LemmaLog0(base, pow);
+    } else {
+      LemmaDivDecreases(pow, base);
+      LemmaDivIsOrdered(base, pow, base);
+      LemmaDivMultiplesVanish(1, base);
+      LemmaMulBasics(base);
+      var q := pow / base;
+      Pow_Log(base, q);
+      LemmaLogS(base, pow);
+      LemmaMulInequality(Pow(base, n-1), q, base);
+      LemmaMulIsCommutative(Pow(base, n-1), base);
+      LemmaMulIsCommutative(q, base);
+      LemmaFundamentalDivMod(pow, base);
+      LemmaModPosBound(pow, base);
+      assert Pow(base, n) <= pow;
+    }
+    LemmaPowPositive(base, n+1);
+    if Pow(base, n+1) <= pow {
+      LemmaLogIsOrdered(base, Pow(base, n+1), pow);
+      LemmaLogPow(base, n+1);
+    }
+  }
 }

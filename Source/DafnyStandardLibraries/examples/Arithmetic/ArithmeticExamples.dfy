@@ -3,6 +3,15 @@ module ArithmeticExamples {
   import opened Std.Arithmetic.Power
   import opened Std.Arithmetic.Mul
 
+  lemma LogBracketsPositiveValue(base: nat, value: nat)
+    requires base > 1
+    requires value > 0
+    ensures Pow(base, Log(base, value)) <= value
+    ensures value < Pow(base, Log(base, value) + 1)
+  {
+    Pow_Log(base, value);
+  }
+
   /* log_b(m * n) = log_b(m) + log_b(n) if m and n are also powers of b */
   lemma LogProductRule(b: nat, x: nat, y: nat)
     requires b > 1
