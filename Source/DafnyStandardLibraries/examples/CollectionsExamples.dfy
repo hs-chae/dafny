@@ -65,6 +65,32 @@ module CollectionsExamples {
       expect RemoveValue(s, 42) == [1, 1, 2, 3, 5, 8, 13, 21];
     }
 
+    lemma FirstIndexFromContract<T>(xs: seq<T>, value: T, index: nat)
+      requires index < |xs|
+      requires xs[index] == value
+      requires forall i :: 0 <= i < index ==> xs[i] != value
+      ensures IndexOf(xs, value) == index
+    {
+      var found := IndexOf(xs, value);
+      assert found == index;
+    }
+
+    @Test
+    @IsolateAssertions
+    method TestRemoveValueFirstOccurrence() {
+      hide *;
+      FirstIndexFromContract([0, 1, 0], 0, 0);
+      AssertAndExpect(RemoveValue([0, 1, 0], 0) == [1, 0]);
+      FirstIndexFromContract([0, 0, 1], 0, 0);
+      AssertAndExpect(RemoveValue([0, 0, 1], 0) == [0, 1]);
+      FirstIndexFromContract([1, 0], 0, 1);
+      AssertAndExpect(RemoveValue([1, 0], 0) == [1]);
+      FirstIndexFromContract([0], 0, 0);
+      AssertAndExpect(RemoveValue([0], 0) == []);
+      AssertAndExpect(RemoveValue([1, 2], 0) == [1, 2]);
+      AssertAndExpect(RemoveValue([], 0) == []);
+    }
+
     @Test
     method TestRepeat() {
       AssertAndExpect(Repeat(42, 5) == [42, 42, 42, 42, 42]);

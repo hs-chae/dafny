@@ -374,6 +374,7 @@ module Std.Collections.Seq {
      its first occurrence is returned. Otherwise the same sequence is returned. */
   opaque function RemoveValue<T(==)>(xs: seq<T>, v: T): (ys: seq<T>)
     ensures v !in xs ==> xs == ys
+    ensures v in xs ==> ys == xs[..IndexOf(xs, v)] + xs[IndexOf(xs, v)+1..]
     ensures v in xs ==> |multiset(ys)| == |multiset(xs)| - 1
     ensures v in xs ==> multiset(ys)[v] == multiset(xs)[v] - 1
     ensures HasNoDuplicates(xs) ==> HasNoDuplicates(ys) && ToSet(ys) == ToSet(xs) - {v}

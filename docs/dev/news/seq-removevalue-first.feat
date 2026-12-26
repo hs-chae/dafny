@@ -1,0 +1,1 @@
+The standard library's `Seq.RemoveValue` contract specifies that it removes the first occurrence, allowing callers to prove the returned sequence without revealing the function.
