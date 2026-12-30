@@ -30,6 +30,12 @@ It ensures correctness using contracts (`requires`, `ensures`) and supports proo
 
 - **Standard Deviation**  
   Computes the square root of variance to express data dispersion in the same units as the input values.
+  The C# implementation approximates the rational variance using the runtime's
+  conversion to `double`, then calls `Math.Sqrt`. Equivalent rational representations
+  use the same conversion, even when their numerator and denominator individually
+  exceed the range of `double`. Results remain subject to floating-point rounding,
+  underflow and overflow; the external square-root contract guarantees only
+  nonnegativity, not exactness or a numerical error bound.
 
 - **Median**  
   Returns the middle value of a sorted dataset (or the mean of two middle values for even-length sequences).

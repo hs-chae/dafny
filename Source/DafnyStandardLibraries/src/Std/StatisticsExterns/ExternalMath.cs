@@ -7,7 +7,7 @@ namespace ExternalMath {
     {
         public static BigRational Sqrt(BigRational x)
         {
-            double xd = (double)x.num / (double)x.den;
+            double xd = x.ToDouble();
             double res = Math.Sqrt(xd);
             return new BigRational(res);
         }

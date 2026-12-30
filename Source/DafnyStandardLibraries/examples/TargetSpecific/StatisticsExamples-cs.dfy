@@ -3,6 +3,16 @@ module TestStatistics {
   import opened Std.Statistics
   import opened Helpers
 
+  method {:test} TestStandardDeviationRationalRepresentation() {
+    var x := 1.0;
+    for i := 0 to 9 {
+      x := Mean([x, x]) * x;
+    }
+    expect x == 1.0;
+    expect StdDevPopulation([x, 3.0]) == 1.0;
+    expect StdDevPopulation([0.0, x]) == 0.5;
+  }
+
 
   method {:test} TestSum() {
     AssertAndExpect(Sum([1.0, 2.0, 3.0, 4.0, 5.0]) == 15.0);

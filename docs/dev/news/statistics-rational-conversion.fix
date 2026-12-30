@@ -1,0 +1,1 @@
+Use the runtime's rational-to-double conversion in C# standard deviations, avoiding NaN when the numerator and denominator individually overflow double precision.

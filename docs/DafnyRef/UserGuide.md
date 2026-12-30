@@ -174,6 +174,13 @@ but they will likely be available by default in the next major version of Dafny.
 
 See https://github.com/dafny-lang/dafny/blob/master/Source/DafnyStandardLibraries/README.md for details.
 
+The C# `Std.Statistics` standard-deviation functions approximate the rational
+variance using the runtime's conversion to `double` followed by `Math.Sqrt`.
+The conversion handles large numerator and denominator representations together;
+the result is still subject to floating-point rounding, underflow and overflow.
+The external square-root contract guarantees nonnegativity, without an exactness
+or numerical error bound.
+
 ## 13.5. Dafny Code Style
 
 There are coding style conventions for Dafny code, recorded [here](https://dafny-lang.github.io/dafny/StyleGuide/Style-Guide).
